@@ -18,7 +18,7 @@ composer require --dev beste/psr-testlogger
 ## Usage
 
 In your unit tests, inject the `Beste\Psr\Log\TestLogger` class into tested subjects that expect a
-`Prs\Log\LoggerInterface`.
+`Psr\Log\LoggerInterface`.
 
 The test logger records all log messages and exposes them via the `records` property which is
 an instance of `Beste\Psr\Log\Records`.
@@ -49,8 +49,10 @@ final class SubjectTest extends \PHPUnit\Framework\TestCase
     private TestLogger $logger;
     private Subject $subject;
     
-    protected function setUp() : void{
+    protected function setUp(): void
+    {
         $this->logger = TestLogger::create();
+        $this->subject = new Subject($this->logger);
     }
     
     #[\PHPUnit\Framework\Attributes\Test]
